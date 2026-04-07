@@ -71,7 +71,8 @@ namespace final {
         
         arguments(arguments&& other) noexcept : _argc(other._argc), _argv(other._argv) {
             other._argc = 0;
-            other._argv = nullptr;
+            other._argv = new char*[1];
+            other._argv[0] = nullptr;
         }
         
         arguments& operator=(const arguments& other) {
@@ -110,7 +111,8 @@ namespace final {
                 _argc = other._argc;
                 _argv = other._argv;
                 other._argc = 0;
-                other._argv = nullptr;
+                other._argv = new char*[1];
+                other._argv[0] = nullptr;
             }
             return *this;
         }
