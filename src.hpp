@@ -17,7 +17,10 @@ namespace final {
         int _argc;
         char** _argv;
     public:
-        arguments() : _argc(0), _argv(nullptr) {}
+        arguments() : _argc(0) {
+            _argv = new char*[1];
+            _argv[0] = nullptr;
+        }
         explicit arguments(const string& cmd) {
             vector<string> args;
             string current_arg = "";
@@ -40,25 +43,29 @@ namespace final {
             
             _argc = args.size();
             if (_argc == 0) {
-                _argv = nullptr;
+                _argv = new char*[1];
+                _argv[0] = nullptr;
             } else {
-                _argv = new char*[_argc];
+                _argv = new char*[_argc + 1];
                 for (int i = 0; i < _argc; ++i) {
                     _argv[i] = new char[args[i].length() + 1];
                     std::strcpy(_argv[i], args[i].c_str());
                 }
+                _argv[_argc] = nullptr;
             }
         }
         
         arguments(const arguments& other) : _argc(other._argc) {
             if (_argc == 0) {
-                _argv = nullptr;
+                _argv = new char*[1];
+                _argv[0] = nullptr;
             } else {
-                _argv = new char*[_argc];
+                _argv = new char*[_argc + 1];
                 for (int i = 0; i < _argc; ++i) {
                     _argv[i] = new char[std::strlen(other._argv[i]) + 1];
                     std::strcpy(_argv[i], other._argv[i]);
                 }
+                _argv[_argc] = nullptr;
             }
         }
         
@@ -78,13 +85,15 @@ namespace final {
                 
                 _argc = other._argc;
                 if (_argc == 0) {
-                    _argv = nullptr;
+                    _argv = new char*[1];
+                    _argv[0] = nullptr;
                 } else {
-                    _argv = new char*[_argc];
+                    _argv = new char*[_argc + 1];
                     for (int i = 0; i < _argc; ++i) {
                         _argv[i] = new char[std::strlen(other._argv[i]) + 1];
                         std::strcpy(_argv[i], other._argv[i]);
                     }
+                    _argv[_argc] = nullptr;
                 }
             }
             return *this;
